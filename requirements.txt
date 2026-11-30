@@ -1,0 +1,6 @@
+tifffile
+numpy<2  # u-Segment3D (https://github.com/DanuserLab/u-segment3D) pins numpy<2.0 --
+         # matching that here lets this tool be installed into the same environment.
+scikit-image
+Pillow
+psutil

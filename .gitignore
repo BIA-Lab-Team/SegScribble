@@ -1,0 +1,16 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Per-user app state written beside the code
+SegScribble/categories.json
+
+# Samples, annotations and exports generated from the example volume
+example_data/*
+!example_data/synthetic_cells.tif
+!example_data/make_test_volume.py
+
+# OS clutter
+.DS_Store
+Thumbs.db
