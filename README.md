@@ -4,6 +4,16 @@ A desktop tool for drawing semantic-segmentation training labels on 3D microscop
 shown as three synchronized orthogonal views (XY / XZ / YZ). Labels are saved per sample as GeoJSON,
 plus mask TIFFs for each category, ready for an ML training pipeline.
 
+![SegScribble's Annotate tab: nuclei and cell outlines drawn on the XY, XZ and YZ views of a 3D stack](docs/images/annotate.png)
+
+*Annotate tab: smoothed polygons for two categories (nuclei in cyan, cell outlines in orange) on
+the three orthogonal views of the bundled example volume.*
+
+![SegScribble's Process Images tab, showing the voxel calibration read from a raw z-stack](docs/images/process.png)
+
+*Process Images tab: reads a raw z-stack's size, channels and voxel calibration, then builds the
+XY/XZ/YZ samples to annotate.*
+
 The full walkthrough is in **[SegScribble_User_Guide.pdf](SegScribble_User_Guide.pdf)**. A feature
 overview is in [SegScribble/README.md](SegScribble/README.md).
 
