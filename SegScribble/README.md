@@ -90,7 +90,7 @@ their parent dataset-tree folders). If you run `python -m SegScribble` with
 no argument, it falls back to a default two directories above the
 `SegScribble` package folder — this only resolves to something useful in a
 specific installed-app layout, so always pass the path explicitly as shown
-above (the launchers default to the bundled `example_data` folder).
+above (the launchers default to a `data` folder beside them).
 
 ## Layout
 

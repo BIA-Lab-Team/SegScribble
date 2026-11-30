@@ -2,7 +2,7 @@
 REM SegScribble launcher for Windows.
 REM   First run: creates a private Python environment in .venv and installs the requirements.
 REM   Usage:     run_segscribble.bat [path\to\dataset_folder]
-REM   With no argument it opens the bundled example_data folder.
+REM   With no argument it opens the data folder next to this file (created if missing).
 setlocal
 cd /d "%~dp0"
 
@@ -34,7 +34,8 @@ echo Setup complete.
 
 :launch
 set "DATA=%~1"
-if "%DATA%"=="" set "DATA=%~dp0example_data"
+if "%DATA%"=="" set "DATA=%~dp0data"
+if not exist "%DATA%" mkdir "%DATA%"
 ".venv\Scripts\python.exe" -m SegScribble "%DATA%"
 if errorlevel 1 pause
 exit /b 0

@@ -2,7 +2,7 @@
 # SegScribble launcher for macOS / Linux.
 #   First run: creates a private Python environment in .venv and installs the requirements.
 #   Usage:     ./run_segscribble.sh [path/to/dataset_folder]
-#   With no argument it opens the bundled example_data folder.
+#   With no argument it opens the data folder next to this script (created if missing).
 set -e
 cd "$(dirname "$0")"
 
@@ -31,5 +31,6 @@ if [ ! -x .venv/bin/python ]; then
     echo "Setup complete."
 fi
 
-DATA="${1:-$(pwd)/example_data}"
+DATA="${1:-$(pwd)/data}"
+mkdir -p "$DATA"
 exec .venv/bin/python -m SegScribble "$DATA"

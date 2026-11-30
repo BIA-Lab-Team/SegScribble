@@ -4,15 +4,26 @@ A desktop tool for drawing semantic-segmentation training labels on 3D microscop
 shown as three synchronized orthogonal views (XY / XZ / YZ). Labels are saved per sample as GeoJSON,
 plus mask TIFFs for each category, ready for an ML training pipeline.
 
-![SegScribble's Annotate tab: nuclei and cell outlines drawn on the XY, XZ and YZ views of a 3D stack](docs/images/annotate.png)
+![SegScribble's Annotate tab with a fluorescence z-stack shown in the XY, XZ and YZ views](docs/images/annotate.jpg)
 
-*Annotate tab: smoothed polygons for two categories (nuclei in cyan, cell outlines in orange) on
-the three orthogonal views of the bundled example volume.*
+*Annotate tab: one sample shown as three synchronized orthogonal views, with the dataset tree on the
+left and categories, channels and display enhancements on the right.*
 
-![SegScribble's Process Images tab, showing the voxel calibration read from a raw z-stack](docs/images/process.png)
+![The five shape tools (polyline, rectangle, brush, polygon and ellipse) drawn around cells](docs/images/shape_tools.jpg)
+
+*The five shape tools: polyline, rectangle, brush, polygon and ellipse.*
+
+![Export outputs for one category: _annot, _annotfill, _mask and _mask_viridis images](docs/images/export_outputs.png)
+
+*Saved outputs per category: outlines, filled shapes, an integer instance mask, and a
+viridis-coloured view of that mask.*
+
+![SegScribble's Process Images tab, which builds XY/XZ/YZ samples from a raw z-stack](docs/images/process.png)
 
 *Process Images tab: reads a raw z-stack's size, channels and voxel calibration, then builds the
 XY/XZ/YZ samples to annotate.*
+
+Screenshots are from the [user guide](SegScribble_User_Guide.pdf).
 
 The full walkthrough is in **[SegScribble_User_Guide.pdf](SegScribble_User_Guide.pdf)**. A feature
 overview is in [SegScribble/README.md](SegScribble/README.md).
@@ -42,35 +53,22 @@ chmod +x run_segscribble.sh
 ```
 
 The first run creates a private Python environment in `.venv` and installs the dependencies, which
-takes a minute or two. Later runs start immediately. With no argument, the app opens the bundled
-`example_data` folder.
+takes a minute or two. Later runs start immediately. With no argument, the app opens the `data`
+folder next to the launcher (created on first run); put your raw TIFFs there, or use **Open folder**
+in the app.
 
-To open your own data, pass the dataset folder:
+To open a different dataset folder, pass it to the launcher:
 
 ```
-run_segscribble.bat D:\path\to\my_dataset          (Windows)
+run_segscribble.bat D:\path	o\my_dataset          (Windows)
 ./run_segscribble.sh /path/to/my_dataset           (macOS / Linux)
 ```
 
-## Try it on the example volume
+## Your data
 
-`example_data/synthetic_cells.tif` is a small synthetic volume: 40 × 256 × 256 voxels, two channels
-(nuclei and membrane), calibrated at 0.5 µm XY and 2.0 µm Z.
-
-1. Launch SegScribble (it opens `example_data` by default).
-2. In the **Process Images** tab, click **Read Metadata** to check the file's size and calibration,
-   then click **Run** to build the samples. This writes `xy/`, `xz/` and `yz/` folders into
-   `example_data`.
-3. In the **Annotate** tab, select **synthetic_cells** in the dataset tree, pick a category and
-   start drawing.
-
-`example_data/make_test_volume.py` is the script that made the volume, in case you want to
-regenerate or vary it.
-
-## Your own data
-
-Put raw z-stack TIFFs (single- or multi-channel) anywhere under a dataset folder, open that folder,
-and build samples in the **Process Images** tab. If a file has no voxel-size metadata, enter the
+Put raw z-stack TIFFs (single- or multi-channel) anywhere under a dataset folder and open it. In the
+**Process Images** tab, click **Read Metadata** to check each file's size and calibration, then
+**Run** to build the XY/XZ/YZ samples; then annotate them in the **Annotate** tab. If a file has no voxel-size metadata, enter the
 X/Y/Z voxel size by hand there, so the XZ/YZ views are scaled correctly.
 
 ## Manual install (instead of the launcher)
