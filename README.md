@@ -7,6 +7,11 @@ plus mask TIFFs for each category, ready for an ML training pipeline.
 The full walkthrough is in **[SegScribble_User_Guide.pdf](SegScribble_User_Guide.pdf)**. A feature
 overview is in [SegScribble/README.md](SegScribble/README.md).
 
+## Authors
+
+- Felix Y. Zhou (felix.y.zhou@vanderbilt.edu)
+- Monica Brown (monica.e.brown@vanderbilt.edu)
+
 ## Requirements
 
 - **Python 3.10, 3.11 or 3.12** with Tkinter. (Python 3.13+ won't work yet: the tool pins `numpy<2`.)
